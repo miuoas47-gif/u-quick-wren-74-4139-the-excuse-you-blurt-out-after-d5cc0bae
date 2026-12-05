@@ -15,9 +15,9 @@ EXCUSE = (
     "was just standing there unsupervised, practically begging to be pressed."
 )
 
-# One line, roughly a hundred to a hundred and sixty characters: fail loudly
-# rather than shipping a blank or runaway excuse if this text ever changes.
-if not 100 <= len(EXCUSE) <= 160:
+# One line, at most 140 characters, as the published brief requires: fail
+# loudly rather than shipping a blank or over-long excuse if this ever changes.
+if not 100 <= len(EXCUSE) <= 140:
     raise SystemExit("excuse is %d chars, expected 100-160" % len(EXCUSE))
 if "\n" in EXCUSE:
     raise SystemExit("excuse must be a single line")
